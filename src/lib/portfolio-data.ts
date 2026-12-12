@@ -77,7 +77,7 @@ Además integra un generador de formas y rutas GPS que ajusta recorridos a calle
     client: 'Proyecto propio',
     tags: 'Next.js, TypeScript, Supabase, Leaflet, GPS, Strava, Vibe Coding',
     linkUrl: '',
-    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/a-tu-ritmo.jpg`,
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/a-tu-ritmo.jpg?v=2`,
     featured: true,
   },
   {
@@ -133,7 +133,7 @@ Reúne en un solo sistema reservas online 24/7 con disponibilidad real por unida
     client: 'SaaS en producción (ciclio.es)',
     tags: 'Next.js, Supabase, Stripe, Contratos Digitales, Fianzas, SaaS',
     linkUrl: 'https://www.ciclio.es',
-    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/ciclio.jpg`,
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/ciclio.jpg?v=2`,
     featured: false,
   },
 ];
