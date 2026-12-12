@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* The project's design tokens (colours, radius): see _system-docs/design.md.
+   Minimal: warm paper white, graphite ink, one signal-orange accent. */
+@theme {
+  --color-brand: oklch(0.22 0.01 260); /* graphite: buttons, links, focus */
+  --color-accent: oklch(0.66 0.2 38); /* signal orange, used sparingly */
+  --color-paper: oklch(0.985 0.003 90);
+  --color-cream: oklch(0.985 0.003 90); /* legacy alias of paper */
+  --color-ink: oklch(0.2 0.01 260); /* legacy alias of graphite */
+  --color-rust: oklch(0.66 0.2 38); /* legacy alias of accent */
+}
+
+@theme inline {
+  --font-sans: var(--font-body, ui-sans-serif), system-ui, sans-serif;
+  --font-display: var(--font-heading, var(--font-body, ui-sans-serif)), system-ui, sans-serif;
+}
+
+/* ---- 3D motion ---- */
+@keyframes float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translate3d(0, -14px, 0) rotateX(2deg) rotateY(-3deg); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 12px, 0); }
+}
+@keyframes spin-slow {
+  to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: perspective(900px) translate3d(0, 40px, -80px) rotateX(18deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.float-a { animation: float-a 7s ease-in-out infinite; }
+.float-b { animation: float-b 9s ease-in-out infinite; }
+.orbit { animation: spin-slow 40s linear infinite; transform: rotateX(68deg); }
+.rise-in { animation: rise-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* scroll reveal: the Reveal component sets data-shown */
+.reveal {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 48px, -60px) rotateX(14deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-shown] { opacity: 1; transform: none; }
+
+/* pointer tilt: the Tilt component sets --rx / --ry / --mx / --my */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.tilt[data-active] { transition: transform 0.08s linear; }
+.tilt-glare {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt[data-active] .tilt-glare { opacity: 1; }
+.pop { transform: translateZ(40px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b, .orbit, .rise-in { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tilt { transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+html { scroll-behavior: smooth; }
