@@ -77,7 +77,7 @@ Además integra un generador de formas y rutas GPS que ajusta recorridos a calle
     client: 'Proyecto propio',
     tags: 'Next.js, TypeScript, Supabase, Leaflet, GPS, Strava, Vibe Coding',
     linkUrl: '',
-    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/a-tu-ritmo.jpg?v=2`,
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/a-tu-ritmo.jpg?v=3`,
     featured: true,
   },
   {
