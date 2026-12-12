@@ -37,15 +37,15 @@ export const PORTFOLIO_CONTENT: SiteContent = {
   aboutTitle: 'Sobre mí y formación',
   aboutText: `Soy Ángel Hidalgo Montiano (Valencia). Graduado en Ingeniería Eléctrica con especialización en Electrónica por la Universitat Jaume I (UJI), tras completar la Formación Profesional de Grado Superior en Automatización y Robótica Industrial y Grado Medio en Instalaciones Eléctricas y Automáticas en el IES Salvador Gadea.
 
-He realizado prácticas en ingeniería eléctrica y fotovoltaica (Energía Solar La Martina), diseño de cuadros y esquemas eléctricos con EPLAN (Binoovo), instalaciones en obra (Juan Palacios S.L.) y montaje de sistemas de iluminación (LED Y SPA).
+Además, me he formado en la academia Vivir de IA de Tobías Carmona, especializada en Vibe Coding y creación de productos digitales con Inteligencia Artificial.
 
-En paralelo, aplico mi mentalidad de ingeniería y sistemas al desarrollo rápido de software asistido por IA (Vibe Coding): llevo productos SaaS y aplicaciones completas desde la idea hasta producción real con Next.js, TypeScript, bases de datos PostgreSQL/Supabase, pasarelas de pago Stripe y automatización por WhatsApp.`,
+Aplico mi mentalidad de ingeniería y sistemas al desarrollo ágil de software asistido por IA: diseño, construyo y llevo a producción aplicaciones web y plataformas SaaS completas con Next.js, TypeScript, bases de datos PostgreSQL/Supabase, pasarelas de pago Stripe y automatización por WhatsApp.`,
   aboutPhotoUrl: '',
   aboutPhotoKey: '',
   contactTitle: 'Hablemos',
   contactText:
-    '¿Tienes un proyecto en mente o buscas perfil de ingeniería / desarrollo ágil de producto? Escríbeme por correo o conecta conmigo en LinkedIn.',
-  whatsapp: '',
+    '¿Tienes un proyecto en mente o buscas perfil de ingeniería / desarrollo ágil de producto? Escríbeme por WhatsApp, teléfono, correo o conecta conmigo en LinkedIn.',
+  whatsapp: '34601092606',
   whatsappMessage: 'Hola Ángel, he visto tu porfolio y me gustaría hablar contigo.',
   email: 'rangelus32@gmail.com',
   instagram: '',
@@ -77,7 +77,7 @@ Además integra un generador de formas y rutas GPS que ajusta recorridos a calle
     client: 'Proyecto propio',
     tags: 'Next.js, TypeScript, Supabase, Leaflet, GPS, Strava, Vibe Coding',
     linkUrl: '',
-    coverUrl: '',
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/a-tu-ritmo.jpg`,
     featured: true,
   },
   {
@@ -86,7 +86,7 @@ Además integra un generador de formas y rutas GPS que ajusta recorridos a calle
     title: 'Agenda Taller',
     summary:
       'SaaS B2B para talleres mecánicos: reservas online con QR, agenda en tiempo real por mecánico y elevador, y recepcionista con IA por WhatsApp 24/7.',
-    description: `Plataforma SaaS multiempresa en producción diseñada para digitalizar talleres mecánicos en España.
+    description: `Plataforma SaaS multiempresa en producción diseñada para digitalizar talleres mecánicos en España (200 € de implementación inicial + 49 €/mes IVA incluido, con 7 días de prueba gratis).
 
 Los clientes del taller pueden reservar online mediante enlace o código QR, o escribir directamente por WhatsApp donde un asistente de IA consulta huecos reales (en tramos de 5 minutos, teniendo en cuenta varios mecánicos y elevadores en paralelo), agenda, mueve o cancela citas y avisa en rojo al equipo cuando hace falta atención humana.
 
@@ -97,7 +97,7 @@ Incluye panel de órdenes de trabajo, fichas de vehículos, avisos de coche list
     client: 'SaaS B2B en producción',
     tags: 'Next.js, Supabase, Stripe, Twilio WhatsApp, OpenRouter IA, Better Auth',
     linkUrl: 'https://taller-saas-jet.vercel.app',
-    coverUrl: '',
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/agenda-taller.jpg`,
     featured: false,
   },
   {
@@ -115,7 +115,7 @@ Permite gestionar la agenda por estilista y cabina, definir duración exacta de 
     client: 'Plantilla SaaS vertical',
     tags: 'Next.js, Drizzle ORM, WhatsApp IA, Reservas Online, SaaS',
     linkUrl: '',
-    coverUrl: '',
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/agenda-peluquerias.jpg`,
     featured: false,
   },
   {
@@ -133,7 +133,7 @@ Centraliza el catálogo de flota, disponibilidad por fechas y franjas, gestión 
     client: 'SaaS Rental POS',
     tags: 'Next.js, Supabase, Stripe, Rental POS, SaaS',
     linkUrl: '',
-    coverUrl: '',
+    coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/ciclio.jpg`,
     featured: false,
   },
 ];

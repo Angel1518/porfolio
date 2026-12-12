@@ -23,7 +23,7 @@ const fonts = `${heading.variable} ${body.variable}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={fonts} lang="es">
+    <html className={`${fonts} scroll-smooth`} lang="es">
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-zinc-900 antialiased">
         <SiteHeader />
         <div className="flex-1">{children}</div>

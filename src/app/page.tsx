@@ -75,7 +75,7 @@ export default async function Home() {
       </section>
 
       {/* Projects */}
-      <section className="border-t border-zinc-200 bg-white py-16 sm:py-24" id="proyectos">
+      <section className="scroll-mt-20 border-t border-zinc-200 bg-white py-16 sm:py-24" id="proyectos">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-3xl font-light tracking-tight text-zinc-950 sm:text-5xl">
@@ -144,7 +144,7 @@ export default async function Home() {
       </section>
 
       {/* About: a dark, deep panel */}
-      <section className="scroll-mt-16 bg-paper px-4 py-16 sm:px-6 sm:py-24" id="sobre-mi">
+      <section className="scroll-mt-20 bg-paper px-4 py-16 sm:px-6 sm:py-24" id="sobre-mi">
         <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-zinc-950 px-6 py-14 text-zinc-100 sm:px-12 sm:py-20">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 [perspective:800px] sm:size-[28rem]">
             <div className="orbit absolute inset-0 rounded-full border border-white/15">
@@ -175,12 +175,22 @@ export default async function Home() {
                   {t}
                 </p>
               ))}
-              <a
-                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent"
-                href={hasContact ? '#contacto' : '#proyectos'}
-              >
-                {hasContact ? 'Contactar' : 'Volver a los proyectos'}
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                <a
+                  className="inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent"
+                  href={hasContact ? '#contacto' : '#proyectos'}
+                >
+                  {hasContact ? 'Contactar' : 'Volver a los proyectos'}
+                </a>
+                <a
+                  className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 underline decoration-white/30 underline-offset-8 transition-colors hover:text-white"
+                  href="https://vivirdeia.com"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Academia Vivir de IA (Tobías Carmona) ↗
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -215,6 +225,14 @@ export default async function Home() {
                   target="_blank"
                 >
                   LinkedIn ↗
+                </a>
+              ) : null}
+              {c.whatsapp ? (
+                <a
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm font-medium text-zinc-900 transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
+                  href={`tel:+${c.whatsapp.replace(/\D/g, '')}`}
+                >
+                  📞 +34 601 09 26 06
                 </a>
               ) : null}
               {c.email ? (

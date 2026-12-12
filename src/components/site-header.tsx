@@ -13,13 +13,14 @@ export async function SiteHeader() {
   if (!hasShell()) return null;
   const { content } = await getPublicData();
   const hasContact = !!(content.whatsapp || content.email || content.instagram || content.linkedin);
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const links = site.nav.filter((l) => hasContact || l.href !== '/#contacto');
   const items = (
     <>
       {links.map((l) => (
-        <Link className={link} href={l.href} key={l.href}>
+        <a className={link} href={`${basePath}${l.href}`} key={l.href}>
           {l.label}
-        </Link>
+        </a>
       ))}
       {content.linkedin ? (
         <a

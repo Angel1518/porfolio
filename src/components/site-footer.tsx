@@ -6,6 +6,7 @@ import { hasShell, site } from '@/lib/site';
 export async function SiteFooter() {
   if (!hasShell()) return null;
   const { content } = await getPublicData();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const hasContact = !!(content.whatsapp || content.email || content.instagram || content.linkedin);
   return (
     <footer className="border-t border-zinc-200 bg-paper">
@@ -25,9 +26,9 @@ export async function SiteFooter() {
         </div>
         <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-600">
           {site.nav.filter((l) => hasContact || l.href !== '/#contacto').map((l) => (
-            <Link className="transition-colors hover:text-zinc-950" href={l.href} key={l.href}>
+            <a className="transition-colors hover:text-zinc-950" href={`${basePath}${l.href}`} key={l.href}>
               {l.label}
-            </Link>
+            </a>
           ))}
           <span>© {new Date().getFullYear()} {content.siteName}</span>
         </div>
