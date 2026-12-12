@@ -121,18 +121,18 @@ Permite gestionar la agenda por estilista y cabina, definir duración exacta de 
   {
     id: 'p-ciclio',
     slug: 'ciclio',
-    title: 'CiclIO (Rental POS)',
+    title: 'CiclIO',
     summary:
-      'Sistema Rental POS y reservas para tiendas de alquiler de bicicletas: catálogo por tallas, disponibilidad por franjas, inventario y cobros con Stripe.',
-    description: `CiclIO es una plataforma Rental POS pensada para negocios de alquiler de bicicletas y movilidad.
+      'Sistema SaaS sencillo para tiendas de alquiler (bicis, scooters, kayaks…): reservas online 24/7 sin comisiones, flota, contratos digitales y fianzas con Stripe.',
+    description: `CiclIO es una plataforma SaaS en producción pensada para tiendas de alquiler que quieren dejar atrás el WhatsApp y el Excel.
 
-Centraliza el catálogo de flota, disponibilidad por fechas y franjas, gestión de alquileres en mostrador y online, cobros con Stripe, panel de administración y herramientas con IA para agilizar la operativa diaria del negocio.`,
+Reúne en un solo sistema reservas online 24/7 con disponibilidad real por unidad y fecha, control total de flota por modelo o talla, entregas y devoluciones del día, contratos digitales firmados desde el móvil (check-in) y gestión de cobros y fianzas reembolsables con Stripe, sin cobrar comisión por reserva.`,
     category: 'SaaS & Negocios',
     categoryId: 'cat-saas',
     year: 2025,
-    client: 'SaaS Rental POS',
-    tags: 'Next.js, Supabase, Stripe, Rental POS, SaaS',
-    linkUrl: '',
+    client: 'SaaS en producción (ciclio.es)',
+    tags: 'Next.js, Supabase, Stripe, Contratos Digitales, Fianzas, SaaS',
+    linkUrl: 'https://www.ciclio.es',
     coverUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/covers/ciclio.jpg`,
     featured: false,
   },
